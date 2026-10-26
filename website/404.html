@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Seite nicht gefunden | CreteCycling</title>
+<style>
+:root{--ink:#3a2616;--umber:#4a2e1a;--mute:#6e5a45;--sand:#f6ecd6;--parch:#f6ecd6;--terra:#b4532a;--ochre:#e2a93b;--aegean:#2f6f7c;--olive:#7d8c4a;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--sand);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:46rem;margin:0 auto;padding:clamp(1.2rem,4vw,2.4rem)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:800;font-size:1.3rem;color:var(--umber);text-decoration:none;letter-spacing:.01em}
+.brand .cyc{color:var(--terra)}
+.card{background:#fff;border:1px solid rgba(74,46,26,.18);border-radius:1rem;padding:clamp(1.4rem,5vw,2.6rem);margin-top:1.4rem;box-shadow:0 10px 30px rgba(74,46,26,.08)}
+.badge{font-family:var(--serif);font-weight:800;font-size:3rem;line-height:1;color:var(--terra);margin:0 0 .4rem}
+.eyebrow{font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--aegean);margin:0 0 .3rem}
+h1{font-family:var(--serif);font-size:clamp(1.5rem,4.5vw,2.1rem);margin:0 0 .6rem;color:var(--umber)}
+p.lead{font-size:1.05rem;margin:0 0 1.4rem;color:var(--ink)}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;border-radius:999px;padding:.75rem 1.3rem;min-height:2.8rem;font-size:1rem;border:1px solid transparent}
+a.btn.primary{background:var(--terra);color:#fff}
+a.btn.ghost{background:#fff;color:var(--umber);border-color:rgba(74,46,26,.35)}
+a.btn:hover{filter:brightness(1.06)}
+.quick{margin-top:1.6rem;padding-top:1.2rem;border-top:1px dashed rgba(74,46,26,.3)}
+.quick h2{font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 .6rem}
+.quick ul{list-style:none;display:flex;gap:.5rem;flex-wrap:wrap;margin:0;padding:0}
+.quick a{display:inline-flex;align-items:center;min-height:2.4rem;padding:.5rem .95rem;border-radius:999px;border:1px solid rgba(74,46,26,.25);background:#fff;color:var(--umber);text-decoration:none;font-weight:700;font-size:.92rem}
+.lang-switch{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.lang-switch button{border:1px solid rgba(74,46,26,.25);background:#fff;color:var(--umber);border-radius:999px;padding:.5rem .95rem;min-width:2.8rem;min-height:2.4rem;font:inherit;font-weight:800;font-size:.92rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.lang-switch button[aria-pressed="true"]{background:var(--umber);color:#fff;border-color:var(--umber)}
+footer.legal{margin-top:1.6rem;font-size:.85rem;color:var(--mute)}
+footer.legal a{color:var(--aegean)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">Crete<span class="cyc">Cycling</span></a>
+    <div class="lang-switch" role="group" aria-label="Sprache / Language / Γλώσσα">
+      <button type="button" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="el" aria-pressed="false">EL</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="card" id="notfound">
+      <p class="badge">404</p>
+      <p class="eyebrow" data-i18n="eyebrow">Umgezogen</p>
+      <h1 data-i18n="title">Seite nicht gefunden</h1>
+      <p class="lead" data-i18n="body">Diese Seite existiert nicht oder ist umgezogen. Touren, Verleih, Kontakt und Blog finden Sie direkt auf der Startseite.</p>
+      <div class="btns">
+        <a class="btn primary" href="/" data-i18n="home">Zur Startseite</a>
+        <a class="btn ghost" href="/#kontakt" data-i18n="book">Buchungsanfrage per Formular</a>
+      </div>
+      <nav class="quick" aria-label="Hauptbereiche">
+        <h2 data-i18n="quick">Direkt zu</h2>
+        <ul>
+          <li><a href="/#touren" data-i18n="tours">Touren</a></li>
+          <li><a href="/#verleih" data-i18n="rental">Verleih</a></li>
+          <li><a href="/#workshops" data-i18n="workshops">Workshops</a></li>
+          <li><a href="/blog/" data-i18n="blog">Blog</a></li>
+          <li><a href="/#kontakt" data-i18n="contact">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="legal">
+    <a href="/impressum-datenschutz.html" data-i18n="imprint">Impressum &amp; Datenschutz</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var I18N={
+  de:{eyebrow:"Umgezogen",title:"Seite nicht gefunden",body:"Diese Seite existiert nicht oder ist umgezogen. Touren, Verleih, Kontakt und Blog finden Sie direkt auf der Startseite.",home:"Zur Startseite",book:"Buchungsanfrage per Formular",quick:"Direkt zu",tours:"Touren",rental:"Verleih",workshops:"Workshops",blog:"Blog",contact:"Kontakt",imprint:"Impressum & Datenschutz",docTitle:"Seite nicht gefunden | CreteCycling"},
+  en:{eyebrow:"Moved",title:"Page not found",body:"This page doesn’t exist or has moved. Tours, bike rental, contact and the blog are right on the homepage.",home:"Back to home",book:"Request a booking by form",quick:"Jump to",tours:"Tours",rental:"Rental",workshops:"Workshops",blog:"Blog",contact:"Contact",imprint:"Imprint & Privacy",docTitle:"Page not found | CreteCycling"},
+  el:{eyebrow:"Μετακινήθηκε",title:"Η σελίδα δεν βρέθηκε",body:"Η σελίδα αυτή δεν υπάρχει ή έχει μετακινηθεί. Περιηγήσεις, ενοικίαση ποδηλάτων, επαφή και blog βρίσκονται στην αρχική σελίδα.",home:"Προς την αρχική",book:"Αίτημα κράτησης μέσω φόρμας",quick:"Μετάβαση σε",tours:"Περιηγήσεις",rental:"Ενοικίαση",workshops:"Εργαστήρια",blog:"Ιστολόγιο",contact:"Επικοινωνία",imprint:"Εκτύπωση & Απόρρητο",docTitle:"Η σελίδα δεν βρέθηκε | CreteCycling"}
+};
+var LANGS=["de","en","el"];
+function stored(){try{return localStorage.getItem("cc-lang")||""}catch(e){return ""}}
+function detect(){var s=stored();if(s&&I18N[s])return s;var n=(navigator.language||"de").slice(0,2).toLowerCase();return I18N[n]?n:"de"}
+function apply(lang){var d=I18N[lang];document.documentElement.lang=lang;document.title=d.docTitle;
+  var els=document.querySelectorAll("[data-i18n]");
+  for(var i=0;i<els.length;i++){var k=els[i].getAttribute("data-i18n");if(d[k]!==undefined)els[i].textContent=d[k];}
+  var btns=document.querySelectorAll(".lang-switch button");
+  for(var j=0;j<btns.length;j++){btns[j].setAttribute("aria-pressed",String(btns[j].getAttribute("data-lang")===lang));}}
+function bind(){var btns=document.querySelectorAll(".lang-switch button");
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){var l=this.getAttribute("data-lang");try{localStorage.setItem("cc-lang",l)}catch(e){}apply(l);});}}
+
+var ANCHORS={touren:"#touren","touren-kalender":"#kontakt",kalender:"#kontakt",buchung:"#kontakt",buchungsanfrage:"#kontakt",anfrage:"#kontakt",kontakt:"#kontakt",workshops:"#workshops"};
+var FILES={"impressum-datenschutz":{t:"/impressum-datenschutz.html"},"agb-storno":{t:"/agb-storno.html"},agb:{t:"/agb-storno.html"},"ueber-uns":{t:"/ueber-uns.html"},leistungen:{t:"/leistungen.html"},dienstleistungen:{t:"/leistungen.html",f:"/#verleih"}};
+
+function firstSegment(){var p=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,"");return p.split("/")[0]||""}
+function showBlock(){document.getElementById("notfound").hidden=false}
+function tryFile(spec){
+  // HEAD-probe so a not-yet-deployed page cannot loop into another 404; fall back if declared
+  fetch(spec.t,{method:"HEAD",cache:"no-store"}).then(function(res){
+    if(res.ok){location.replace(spec.t)}
+    else if(spec.f){location.replace("/"+spec.f.replace(/^\//,""))}
+    else{showBlock()}
+  }).catch(function(){showBlock()});
+}
+function route(){
+  var seg=firstSegment();
+  if(ANCHORS[seg]){location.replace("/"+ANCHORS[seg]);return}
+  if(FILES[seg]){tryFile(FILES[seg]);return}
+  showBlock();
+}
+bind();apply(detect());
+document.getElementById("notfound").hidden=true;
+route();
+})();
+</script>
+</body>
+</html>
