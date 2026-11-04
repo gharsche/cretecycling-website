@@ -33,9 +33,9 @@ When you send an enquiry using the booking form, we collect the following data:
 
 The data is used exclusively to process your booking enquiry and is not passed on to third parties, unless there is a legal obligation to do so.
 
-### Hosting (GitHub Pages)
+### Hosting (Cloudflare Pages)
 
-This website is hosted via GitHub Pages (GitHub Inc., USA). When the page is accessed, GitHub may process IP addresses and other technical data in server logs. Transfers of data to the United States rely on the European Commission's adequacy decision for the EU-US Data Privacy Framework (Art. 45 GDPR); GitHub Inc. is certified under that framework. For details see the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies).
+This website is hosted as static pages via the Cloudflare Pages platform (Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA). When a page is accessed, Cloudflare processes your IP address and other technical data – including via its CDN – to ensure the delivery and security of the website (Art. 6(1)(f) GDPR). Transfers of data to the United States rely on the European Commission's adequacy decision for the EU-US Data Privacy Framework (Art. 45 GDPR); Cloudflare, Inc. is certified under that framework (status: active, proof: dataprivacyframework.gov). Without your action, the website itself sets no cookies and embeds no analytics, advertising or social plugins. For details see the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacy/).
 
 ### Comments on the Blog (Giscus)
 
@@ -61,7 +61,7 @@ We process your data for the booking enquiry and for the performance of the cont
 
 **Contract and invoice data:** For bookings that are completed, contract and invoice data is stored for 5 years (tax record-retention obligation under Greek tax law). Once the retention period expires, the data is deleted.
 
-**Server logs (GitHub Pages):** Technical log data is processed by GitHub within the framework of its terms of use; see the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies).
+**Server logs (Cloudflare Pages):** Technical log data is processed by Cloudflare within the framework of its terms of use; see the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacy/).
 
 ---
 

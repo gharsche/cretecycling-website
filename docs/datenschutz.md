@@ -33,9 +33,9 @@ Wenn du über das Buchungsformular eine Anfrage sendest, erheben wir folgende Da
 
 Die Daten werden ausschließlich zur Bearbeitung deiner Buchungsanfrage verwendet und nicht an Dritte weitergegeben, soweit keine gesetzliche Verpflichtung besteht.
 
-### Hosting (GitHub Pages)
+### Hosting (Cloudflare Pages)
 
-Diese Website wird über GitHub Pages (GitHub Inc., USA) gehostet. Beim Aufruf der Seite kann GitHub IP-Adressen und weitere technische Daten in Server-Logs verarbeiten. Die Übertragung von Daten in die USA beruht auf dem Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO); GitHub, Inc. ist nach diesem Rahmenwerk zertifiziert. Einzelheiten siehe [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies).
+Diese Website wird als statische Seiten über die Plattform Cloudflare Pages gehostet (Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA). Beim Aufruf einer Seite verarbeitet Cloudflare – auch über sein CDN – deine IP-Adresse und weitere technische Daten, um die Auslieferung und die Sicherheit der Website zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Die Übertragung von Daten in die USA beruht auf dem Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO); Cloudflare, Inc. ist nach diesem Rahmenwerk zertifiziert (Status: aktiv, Nachweis: dataprivacyframework.gov). Die Website setzt ohne dein Handeln keine Cookies und bindet keine Analyse-, Werbe- oder Social-Plugins ein. Einzelheiten siehe [Cloudflare Privacy Policy](https://www.cloudflare.com/privacy/).
 
 ### Kommentare im Blog (Giscus)
 
@@ -61,7 +61,7 @@ Die Verarbeitung deiner Daten für die Buchungsanfrage und die Durchführung des
 
 **Vertrags- und Rechnungsdaten:** Bei zustande gekommenen Buchungen werden Vertrags- und Rechnungsdaten 5 Jahre gespeichert (steuerliche Aufbewahrungspflicht nach griechischem Steuerrecht). Nach Ablauf der Aufbewahrungspflicht werden die Daten gelöscht.
 
-**Server-Logs (GitHub Pages):** Technische Logdaten werden von GitHub im Rahmen der jeweiligen Nutzungsbedingungen verarbeitet; siehe [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies).
+**Server-Logs (Cloudflare Pages):** Technische Logdaten werden von Cloudflare im Rahmen der jeweiligen Nutzungsbedingungen verarbeitet; siehe [Cloudflare Privacy Policy](https://www.cloudflare.com/privacy/).
 
 ---
 
