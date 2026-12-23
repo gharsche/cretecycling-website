@@ -1,0 +1,9 @@
+# As a condition of accessing this website, you agree to abide by the following
+# content signals:
+# search: yes
+# ai-input: no
+# ai-train: no
+
+User-agent: *
+Allow: /
+Sitemap: https://cretecycling.eu/sitemap.xml
