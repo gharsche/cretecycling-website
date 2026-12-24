@@ -1,18 +1,18 @@
 # DNS-/Hosting-Status CreteCycling: IONOS und Cloudflare Pages
 
 **Domain:** `cretecycling.eu`
-**Stand der Live-Prüfung:** 24.12.2026
+**Stand der Live-Prüfung:** 24.12.2026 (Mailtest ergänzt)
 **Pages-Projekt:** `cretecycling-preview`
 **Status:** Die Website ist produktiv über Cloudflare Pages erreichbar. Die Nameserver-Delegation zu Cloudflare ist abgeschlossen; Zone, Apex und `www` sind aktiv. Dieses Dokument ersetzt die überholten offenen Cutover-Anweisungen und widersprüchlichen Zwischenstände vom November 2026.
 
 ## Kurzüberblick
 
-- **Registrar / E-Mail:** IONOS bleibt Registrar und Mailanbieter (laut Projektstand). Die IONOS-Kontoverwaltung und ein tatsächlicher Mailversand/-empfang wurden in dieser Prüfung nicht getestet.
+- **Registrar / E-Mail:** IONOS bleibt Registrar und Mailanbieter (laut Projektstand). Die IONOS-Kontoverwaltung wurde nicht geprüft; ein Ende-zu-Ende-Mailtest an `info@cretecycling.eu` und zurück wurde am 24.12.2026 erfolgreich durchgeführt (Details unten).
 - **Autoritatives DNS:** Cloudflare. Zwei unabhängige öffentliche DoH-Resolver lieferten `brodie.ns.cloudflare.com` und `zainab.ns.cloudflare.com`; Cloudflare API meldete die Zone `cretecycling.eu` als **active**.
 - **Webhosting:** Cloudflare Pages, Projekt `cretecycling-preview`, verbunden mit GitHub `gharsche/cretecycling-website`, Produktionsbranch `main`, Ausgabeordner `website`.
 - **Produktions-Deploy:** erfolgreich, Deployment `f4465cad-16a8-4158-9e0b-c91b9b6fefcb`, Commit `e1e7d6291f4daf4060927b59856a825835e3875b`; Build- und Deploy-Phasen waren erfolgreich. Git-Remote `main` entsprach diesem Commit.
 - **Kanonischer Host:** `https://cretecycling.eu`. `www.cretecycling.eu` leitet per HTTP 301 auf den Apex weiter; Pfad und Query-String bleiben erhalten. HTTP leitet auf HTTPS um.
-- **E-Mail-DNS:** Die aktuell gelisteten IONOS-MX-, SPF-, DKIM-, DMARC-, Autodiscover- und Domain-Connect-Records sind in Cloudflare vorhanden. Mail-/Service-CNAMEs sowie MX/TXT sind DNS-only; es wurden keine Mail-DNS-Einträge geändert.
+- **E-Mail-DNS und Funktionstest:** Die aktuell gelisteten IONOS-MX-, SPF-, DKIM-, DMARC-, Autodiscover- und Domain-Connect-Records sind in Cloudflare vorhanden. Mail-/Service-CNAMEs sowie MX/TXT sind DNS-only; es wurden keine Mail-DNS-Einträge geändert. Ein Test an `info@cretecycling.eu` wurde von IONOS SMTP mit `refused={}` angenommen; die Antwort von `info@cretecycling.eu` ging im IONOS-Postfach ein und war anhand von Absender, Betreff und `In-Reply-To` der Testnachricht zugeordnet. Damit sind Versand und Rückempfang getestet, nicht jedoch Zustellbarkeit bei weiteren Mailanbietern.
 
 ## Verifizierter Zustand am 24.12.2026
 
@@ -44,17 +44,18 @@
 - Cloudflare-Redirect-Regel im aktiven `http_request_dynamic_redirect`-Ruleset: Bedingung `http.host eq "www.cretecycling.eu"`, Status 301, Ziel `https://cretecycling.eu` plus angeforderter Pfad, Query-String erhalten.
 - Cloudflare-Einstellung `Always Use HTTPS`: **on**. SSL-Modus: **Full** (nicht `Full (strict)`); DNSSEC: **disabled**. Diese Werte wurden ausgelesen, nicht geändert.
 - `https://cretecycling.eu/sitemap.xml` und `/robots.txt`: jeweils HTTP **200**. Sitemap: sechs kanonische Apex-URLs; `robots.txt` verweist auf `https://cretecycling.eu/sitemap.xml`.
+- E-Mail-Ende-zu-Ende-Test am 24.12.2026: Testmail an `info@cretecycling.eu` über den konfigurierten IONOS-SMTP-Versand; SMTP-Ergebnis `SENT OK`, `refused={}`. Die Antwort des Nutzers von `info@cretecycling.eu` wurde read-only im IONOS-INBOX-Postfach gefunden; Betreff `AW: CreteCycling E-Mail-Funktionstest`, `In-Reply-To` vorhanden. Versand und Rückempfang bestätigt.
 - TLS für Apex und `www`: TLS 1.3, Zertifikate von Google Trust Services, bei der Prüfung gültig; beide Zertifikate hatten Ablaufdatum **11.02.2027**. Erneute Prüfung vor Ablauf einplanen.
 - `pages.dev` und GitHub-Pages-Spiegel lieferten bei der Prüfung ebenfalls HTTP 200. Die separaten Kopien bleiben bis zu einer ausdrücklichen Aufräumentscheidung bestehen.
 
 ## Noch offen / nicht durch diese Prüfung bestätigt
 
-1. **E-Mail-Funktion:** DNS-Werte sind vorhanden; tatsächlicher Empfang und Versand müssen separat praktisch getestet werden.
-2. **IONOS-Kontostatus:** IONOS-Oberfläche, Vertrags-/Registraransicht, dort gespeicherte Nameserver und ein vollständiger IONOS-Zonenexport wurden bei der aktuellen Prüfung nicht ausgelesen. Die öffentliche Delegation und die aktive Cloudflare-Zone sind jedoch eindeutig.
-3. **GitHub-Pages-Spiegel:** bleibt öffentlich erreichbar. Entscheiden, ob er als zusätzlicher Rückfall bestehen bleiben oder später separat abgeschaltet werden soll; keine Änderung ohne gesonderte Freigabe.
-4. **Search Console:** Sitemap-Einreichung/Indexierungsstatus wurde nicht geprüft.
-5. **Seitensignale:** Der Hosting-Review vom 23.12.2026 nannte fehlende Canonical-Tags auf deutschen HTML-Seiten, einen relativen/falschen Canonical auf der englischen Seite sowie eine Social-Preview-Bild-URL mit `gharsche.github.io`. Diese Punkte sind nicht Bestandteil der DNS-Migration und hier nicht erneut am aktuellen HTML geprüft.
-6. **TLS-Absicherung:** `Full (strict)` wurde nicht aktiviert. Der Cloudflare-Edge-Zertifikatstest allein belegt nicht unabhängig die TLS-/Zertifikatsvalidierung eines Origins; den Modus nicht ohne passende Prüfung ändern.
+- **E-Mail-Test:** Ende-zu-Ende-Versand und Rückempfang einer Antwort von `info@cretecycling.eu` wurden am 24.12.2026 nachgewiesen (siehe oben). Nicht getestet wurden die Zustellbarkeit bei allen Empfängerprovidern und alle möglichen Absender.
+- **IONOS-Kontostatus:** IONOS-Oberfläche, Vertrags-/Registraransicht, dort gespeicherte Nameserver und ein vollständiger IONOS-Zonenexport wurden bei der aktuellen Prüfung nicht ausgelesen. Die öffentliche Delegation und die aktive Cloudflare-Zone sind jedoch eindeutig.
+- **GitHub-Pages-Spiegel:** bleibt öffentlich erreichbar. Entscheiden, ob er als zusätzlicher Rückfall bestehen bleiben oder später separat abgeschaltet werden soll; keine Änderung ohne gesonderte Freigabe.
+- **Search Console:** Sitemap-Einreichung/Indexierungsstatus wurde nicht geprüft.
+- **Seitensignale:** Der Hosting-Review vom 23.12.2026 nannte fehlende Canonical-Tags auf deutschen HTML-Seiten, einen relativen/falschen Canonical auf der englischen Seite sowie eine Social-Preview-Bild-URL mit `gharsche.github.io`. Diese Punkte sind nicht Bestandteil der DNS-Migration und hier nicht erneut am aktuellen HTML geprüft.
+- **TLS-Absicherung:** `Full (strict)` wurde nicht aktiviert. Der Cloudflare-Edge-Zertifikatstest allein belegt nicht unabhängig die TLS-/Zertifikatsvalidierung eines Origins; den Modus nicht ohne passende Prüfung ändern.
 
 ## Historische Zwischenstände — nicht mehr als aktueller Status verwenden
 
