@@ -37,6 +37,10 @@ PAGES = [
          titles={"de": "Impressum & Datenschutz — CreteCycling",
                  "en": "Imprint & Privacy Policy — CreteCycling",
                  "el": "Στοιχεία Εταιρείας & Πολιτική Απορρήτου — CreteCycling"},
+         descriptions={"de": "Impressum und Datenschutzerklärung von CreteCycling. Kontaktdaten und Informationen zur Datenverarbeitung auf der Website.",
+                       "en": "Legal notice and privacy policy for CreteCycling. Find company contact details and information about data processing on this website.",
+                       "el": "Στοιχεία εταιρείας και πολιτική απορρήτου της CreteCycling. Στοιχεία επικοινωνίας και πληροφορίες για την επεξεργασία δεδομένων."},
+         canonical="https://cretecycling.eu/impressum-datenschutz",
          labels={"de": {"impressum": "Impressum", "datenschutz": "Datenschutz"},
                  "en": {"impressum": "Legal notice", "datenschutz": "Privacy policy"},
                  "el": {"impressum": "Στοιχεία εταιρείας", "datenschutz": "Πολιτική απορρήτου"}}),
@@ -48,6 +52,10 @@ PAGES = [
          titles={"de": "AGB & Stornobedingungen — CreteCycling",
                  "en": "Terms & Cancellation Policy — CreteCycling",
                  "el": "Όροι Χρήσης & Πολιτική Ακύρωσης — CreteCycling"},
+         descriptions={"de": "Allgemeine Geschäftsbedingungen und Stornobedingungen für Fahrradverleih, geführte Touren und Workshops von CreteCycling in Sissi, Kreta.",
+                       "en": "Terms and cancellation conditions for CreteCycling bike rentals, guided tours and workshops in Sissi, Crete.",
+                       "el": "Όροι χρήσης και ακύρωσης για ενοικίαση ποδηλάτων, οργανωμένες περιηγήσεις και εργαστήρια της CreteCycling στη Σίσι, Κρήτη."},
+         canonical="https://cretecycling.eu/agb-storno",
          labels={"de": {"agb": "AGB", "stornobedingungen": "Stornobedingungen"},
                  "en": {"agb": "Terms and conditions", "stornobedingungen": "Cancellation policy"},
                  "el": {"agb": "Γενικοί Όροι", "stornobedingungen": "Όροι Ακύρωσης"}}),
@@ -218,7 +226,6 @@ def main():
             if missing:
                 sys.exit(f"Abbruch: AGB {lang}/agb.md fehlen {grp}-Preise {missing} — Markdownquelle nicht synchron zu index.html")
     css = re.search(r"<style>(.*?)</style>", index, re.S).group(1)
-    favicon = re.search(r'<link rel="icon"[^>]+>', index).group(0)
     logo_svg = re.search(r'<a class="logo"[^>]*>\s*(<svg.*?</svg>|<img[^>]*>)', index, re.S).group(1)
     extra = EXTRA_CSS + ("" if DRAFT else "aside.draft{display:none}")
     chips = ('<div class="lang-switch" role="group" aria-label="Sprache">'
@@ -261,10 +268,21 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{p['title']} — CreteCycling</title>
-<meta name="robots" content="noindex" >
+<title>{p['titles']['de']}</title>
+<meta name="description" content="{html.escape(p['descriptions']['de'], quote=True)}">
+<link rel="canonical" href="{html.escape(p['canonical'], quote=True)}">
+<meta property="og:title" content="{html.escape(p['titles']['de'], quote=True)}">
+<meta property="og:description" content="{html.escape(p['descriptions']['de'], quote=True)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{html.escape(p['canonical'], quote=True)}">
+<meta property="og:image" content="https://cretecycling.eu/assets/logo-cretecycling.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{html.escape(p['titles']['de'], quote=True)}">
+<meta name="twitter:description" content="{html.escape(p['descriptions']['de'], quote=True)}">
+<meta name="twitter:image" content="https://cretecycling.eu/assets/logo-cretecycling.jpg">
 <meta name="theme-color" content="#4a2e1a">
-{favicon}
+<link rel="icon" type="image/jpeg" href="assets/favicon-64.jpg">
 <style>{css}{extra}</style>
 </head>
 <body>

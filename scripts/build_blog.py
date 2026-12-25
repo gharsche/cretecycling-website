@@ -293,14 +293,29 @@ def build_footer():
 <p><a href="../impressum-datenschutz.html" data-i18n="footer.privacy">{T("footer.privacy", "de")}</a> · <a href="../agb-storno.html">AGB &amp; Storno</a> · <span data-i18n="footer.hint">{T("footer.hint", "de")}</span></p>
 </div></footer>"""
 
-def build_head(title, description, css, extra_css):
+def build_head(title, description, css, extra_css, canonical, og_type="article"):
+    safe_title = html.escape(title)
+    safe_description = html.escape(description)
+    safe_canonical = html.escape(canonical, quote=True)
     return f"""<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} — CreteCycling</title>
-<meta name="description" content="{html.escape(description)}">
+<title>{safe_title}</title>
+<meta name="description" content="{safe_description}">
+<link rel="canonical" href="{safe_canonical}">
+<meta property="og:title" content="{safe_title}">
+<meta property="og:description" content="{safe_description}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:url" content="{safe_canonical}">
+<meta property="og:image" content="https://cretecycling.eu/assets/logo-cretecycling.jpg">
+<meta property="og:image:alt" content="CreteCycling — Radtouren auf Kreta">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{safe_title}">
+<meta name="twitter:description" content="{safe_description}">
+<meta name="twitter:image" content="https://cretecycling.eu/assets/logo-cretecycling.jpg">
 <meta name="theme-color" content="#4a2e1a">
 <link rel="icon" type="image/jpeg" href="../assets/favicon-64.jpg">
 <style>{css}{extra_css}</style>
@@ -414,7 +429,10 @@ def build_blog_index(tours):
 <span class="more" data-i18n="cta.read">{T("cta.read", "de")}</span>
 </div></a>""")
 
-    head = build_head("Blog", "Berichte und Fotos durchgefuehrter Touren von CreteCycling in Sissi, Kreta. Teilnehmer koennen Kommentare hinterlassen.", css, EXTRA_CSS)
+    blog_title = "Radtouren und Tourberichte aus Sissi, Kreta | CreteCycling"
+    blog_description = "Tourberichte von CreteCycling auf Kreta: Routen, Kilometer, Höhenmeter und Eindrücke aus Sissi, Milatos und Matala."
+    head = build_head(blog_title, blog_description, css, EXTRA_CSS,
+                      "https://cretecycling.eu/blog/", og_type="website")
     nav = build_nav(active_blog=True)
     footer = build_footer()
     js = build_i18n_js()
@@ -454,7 +472,10 @@ def build_tour_page(tour):
 
     index_src = (WEB / "index.html").read_text(encoding="utf-8")
     css = re.search(r"<style>(.*?)</style>", index_src, re.S).group(1)
-    head = build_head(title_de, desc_de, css, EXTRA_CSS)
+    article_title = title_de
+    article_description = "Tourbericht Sissi–Milatos–Matala mit dem E-Bike: 96 km, 640 Höhenmeter und fünf Stunden auf Kreta. Route, Eindrücke und Tourdaten."
+    head = build_head(article_title, article_description, css, EXTRA_CSS,
+                      "https://cretecycling.eu/blog/tour-sissi-matala", og_type="article")
     nav = build_nav(active_blog=False)
     footer = build_footer()
     js = build_i18n_js()
