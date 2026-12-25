@@ -6,4 +6,4 @@
 
 User-agent: *
 Allow: /
-Sitemap: https://cretecycling.eu/sitemap.xml
+Sitemap: https://cretecycling.eu/sitemap.txt
