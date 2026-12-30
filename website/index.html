@@ -23,6 +23,10 @@
 <meta name="twitter:image" content="https://cretecycling.eu/assets/logo-cretecycling.jpg">
 <meta name="twitter:image:alt" content="CreteCycling — Fahrradverleih und Touren in Sissi, Kreta">
 <link rel="canonical" href="https://cretecycling.eu/">
+<link rel="alternate" hreflang="de" href="https://cretecycling.eu/">
+<link rel="alternate" hreflang="en" href="https://cretecycling.eu/en/">
+<link rel="alternate" hreflang="el" href="https://cretecycling.eu/el/">
+<link rel="alternate" hreflang="x-default" href="https://cretecycling.eu/">
 <link rel="icon" type="image/jpeg" href="assets/favicon-64.jpg">
 <link rel="apple-touch-icon" href="assets/logo-cretecycling.jpg">
 <style>
@@ -667,8 +671,8 @@ const I18N = {
     meta: {
       title: "CreteCycling — Rental · Tours · Workshops | Sissi, Crete",
       description: "Bike rental, guided tours and workshops by the sea in Sissi, Crete. E-bikes from €35/day, small groups, local guides.",
-      ogTitle: "CreteCycling — Ride Crete",
-      ogDescription: "Rental, guided tours and workshops in Sissi. Small groups, local guides."
+      ogTitle: "Bike rental & tours in Sissi, Crete | CreteCycling",
+      ogDescription: "E-bike rental from €35/day, guided tours and workshops in Sissi. Small groups with local guides."
     },
     nav: {rental: "Rental", tours: "Tours", workshops: "Workshops", contact: "Contact", blog: "Blog", book: "Book now"},
     hero: {
@@ -801,8 +805,8 @@ const I18N = {
     meta: {
       title: "CreteCycling — Ενοικίαση · Περιηγήσεις · Εργαστήρια | Σίσι, Κρήτη",
       description: "Ενοικίαση ποδηλάτων, οργανωμένες περιηγήσεις και εργαστήρια δίπλα στη θάλασσα στη Σίσι, Κρήτη. E-bike από 35 €/ημέρα, μικρές ομάδες, τοπικοί οδηγοί.",
-      ogTitle: "CreteCycling — Ποδήλατο στην Κρήτη",
-      ogDescription: "Ενοικίαση, οργανωμένες περιηγήσεις και εργαστήρια στη Σίσι. Μικρές ομάδες, τοπικοί οδηγοί."
+      ogTitle: "Ενοικίαση ποδηλάτων & περιηγήσεις στη Σίσι, Κρήτη | CreteCycling",
+      ogDescription: "E-bike από 35 €/ημέρα, οργανωμένες περιηγήσεις και εργαστήρια στη Σίσι. Μικρές ομάδες με τοπικούς οδηγούς."
     },
     nav: {rental: "Ενοικίαση", tours: "Περιηγήσεις", workshops: "Εργαστήρια", contact: "Επικοινωνία", blog: "Ιστολόγιο", book: "Κράτηση τώρα"},
     hero: {
@@ -932,7 +936,9 @@ const I18N = {
     sticky: "Ζητήστε τώρα →"
   }
 };
-let currentLang = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('cc-lang') || (navigator.language || 'de')).slice(0, 2).toLowerCase();
+const ROUTE_LANG = {'/': 'de', '/en/': 'en', '/el/': 'el'};
+const legacyLang = location.pathname === '/' ? new URLSearchParams(location.search).get('lang') : null;
+let currentLang = (legacyLang || ROUTE_LANG[location.pathname] || 'de').slice(0, 2).toLowerCase();
 if (!I18N[currentLang]) currentLang = currentLang === 'el' ? 'el' : 'en';
 if (!I18N[currentLang]) currentLang = 'de';
 const getBookingForm = () => $("#bf");
@@ -968,6 +974,11 @@ function applyLanguage(lang) {
   setAttr('meta[name="description"]', 'content', t.meta.description);
   setAttr('meta[property="og:title"]', 'content', t.meta.ogTitle);
   setAttr('meta[property="og:description"]', 'content', t.meta.ogDescription);
+  setAttr('meta[property="og:locale"]', 'content', lang === 'de' ? 'de_DE' : lang === 'el' ? 'el_GR' : 'en_GB');
+  setAttr('meta[property="og:image:alt"]', 'content', t.meta.ogTitle);
+  setAttr('meta[name="twitter:title"]', 'content', t.meta.ogTitle);
+  setAttr('meta[name="twitter:description"]', 'content', t.meta.ogDescription);
+  setAttr('meta[name="twitter:image:alt"]', 'content', t.meta.ogTitle);
   setAttr('.logo', 'aria-label', currentLang === 'de' ? 'CreteCycling Startseite' : currentLang === 'el' ? 'Αρχική σελίδα CreteCycling' : 'CreteCycling home page');
   setAttr('.logo-mark', 'alt', currentLang === 'de' ? 'CreteCycling Logo' : currentLang === 'el' ? 'Λογότυπο CreteCycling' : 'CreteCycling logo');
   setAttr('nav[aria-label="Hauptnavigation"]', 'aria-label', currentLang === 'de' ? 'Hauptnavigation' : currentLang === 'el' ? 'Κύρια πλοήγηση' : 'Main navigation');
@@ -1096,7 +1107,13 @@ function applyLanguage(lang) {
 }
 function setLanguage(lang) { applyLanguage(lang); }
 function initLanguage() {
-  $$('.lang-switch button').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+  $$('.lang-switch button').forEach(btn => btn.addEventListener('click', () => {
+    const lang = btn.dataset.lang;
+    localStorage.setItem('cc-lang', lang);
+    const target = {de: '/', en: '/en/', el: '/el/'}[lang];
+    if (location.pathname !== target) location.assign(target);
+    else setLanguage(lang);
+  }));
   applyLanguage(currentLang);
 }
 
