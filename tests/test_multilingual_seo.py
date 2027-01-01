@@ -60,6 +60,17 @@ class MultilingualSeoTest(unittest.TestCase):
                 self.assertEqual(content.count('rel="canonical"'), 1)
                 self.assertIn(f'<meta property="og:url" content="{BASE + route}">', content)
                 self.assertNotRegex(content, r'(?i)name="description" content="[^"]*language redirect')
+                main = content.split('<main id="top">', 1)[1].split("<footer>", 1)[0]
+                if lang == "en":
+                    self.assertIn("Your bike for the day", main)
+                    self.assertIn("Bike rental, guided tours and workshops", main)
+                    self.assertNotIn("Rad fahren, wo Kreta", main)
+                    self.assertNotIn("Fahrradverleih", main)
+                elif lang == "el":
+                    self.assertIn("Ενοικίαση ποδηλάτων", main)
+                    self.assertIn("Ποδήλατο", main)
+                    self.assertNotIn("Rad fahren, wo Kreta", main)
+                    self.assertNotIn("Fahrradverleih", main)
 
     def test_sitemaps_list_real_canonical_language_routes(self):
         expected = {BASE + route for route, _ in LANG_ROUTES.values()}

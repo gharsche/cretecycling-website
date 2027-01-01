@@ -106,7 +106,8 @@ def build_page(master: str, lang: str, data: dict[str, str]) -> str:
     page = page.replace('href="blog/"', 'href="/blog/"')
     page = page.replace('href="impressum-datenschutz.html', 'href="/impressum-datenschutz.html')
     page = page.replace('href="agb-storno.html', 'href="/agb-storno.html')
-    return page
+    localized_body = (ROOT / "scripts" / "localized-body" / f"{lang}.html").read_text(encoding="utf-8")
+    return replace_once(page, r"<body>.*?</body>", "<body>\n" + localized_body + "\n</body>", "body")
 
 
 def main() -> None:
