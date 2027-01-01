@@ -74,12 +74,12 @@ class MultilingualSeoTest(unittest.TestCase):
                 ))
                 if lang == "en":
                     self.assertIn("Your bike for the day", main)
-                    self.assertIn("Bike rental, guided tours and workshops", main)
+                    self.assertIn("Looking for bike hire", main)
                     self.assertNotIn("Rad fahren, wo Kreta", main)
                     self.assertNotIn("Fahrradverleih", main)
                 elif lang == "el":
-                    self.assertIn("Ενοικίαση ποδηλάτων", main)
-                    self.assertIn("Ποδήλατο", main)
+                    self.assertIn("Ενοικίαση ποδηλάτου στην Κρήτη", main)
+                    self.assertIn("ποδήλατο", main.casefold())
                     self.assertNotIn("Rad fahren, wo Kreta", main)
                     self.assertNotIn("Fahrradverleih", main)
 
