@@ -1,11 +1,12 @@
 # Consent-Gated GA4 on CreteCycling
 
-Google Analytics 4 is configured as basic opt-in only. The site does not load
-Google's tag or send analytics requests before a visitor explicitly accepts.
-No choice and rejection both keep analytics off. Accept and reject are presented
-as peer choices. The selection is stored in this browser; the persistent
-privacy-settings control reopens the dialog so the visitor can change or revoke
-it. This describes the implementation and is not a legal-compliance guarantee.
+Google Analytics 4 uses **basic Consent Mode**. Before consent, the Google tag is
+not loaded and no analytics request is sent. On acceptance, the site loads GA4
+and updates consent to grant `analytics_storage`; rejection or withdrawal keeps
+analytics denied. The default consent state also denies `ad_storage`,
+`ad_user_data`, and `ad_personalization`. No cookieless pings are sent before
+consent, and GA4 cannot report visits from people who decline. This describes
+the implementation; it is not a legal-compliance guarantee.
 
 ## Source and build
 

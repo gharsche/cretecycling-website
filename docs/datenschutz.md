@@ -49,7 +49,7 @@ Für die Kommentarfunktion auf den Blog-Seiten nutzen wir **Giscus**, einen Dien
 
 ### Webanalyse (Google Analytics)
 
-Google Analytics wird nur geladen, wenn du im Einwilligungsdialog „Analytics akzeptieren“ auswählst. Ohne Auswahl oder bei Ablehnung lädt die Website kein Google-Analytics-Skript und sendet keine Analyseanfragen an Google. Die Auswahl wird in diesem Browser gespeichert. Über „Datenschutz-Einstellungen“ kannst du sie später ändern oder widerrufen; nach dem Widerruf werden keine weiteren Analyseanfragen durch diese Website gestartet. Beim Laden nach einer Zustimmung erhält Google technische Browser- und Nutzungsdaten. Weitere Informationen: [Datenschutzerklärung von Google](https://policies.google.com/privacy?hl=de).
+Google Analytics wird ausschließlich im **Basic Consent Mode** genutzt und erst geladen, wenn du im Einwilligungsdialog „Analytics akzeptieren“ auswählst. Vorher wird kein Google-Tag geladen und es werden keine Analyseanfragen gesendet. Bei Zustimmung wird `analytics_storage` auf `granted` gesetzt. Ohne Auswahl, bei Ablehnung oder nach Widerruf bleibt Analytics deaktiviert; `ad_storage`, `ad_user_data` und `ad_personalization` sind standardmäßig verweigert. Es wird kein Advanced Consent Mode mit cookielosen Signalen vor einer Zustimmung verwendet. Weitere Informationen: [Datenschutzerklärung von Google](https://policies.google.com/privacy?hl=de).
 
 ---
 

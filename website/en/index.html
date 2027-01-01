@@ -1212,6 +1212,7 @@ calc();
 </script>
 
 
+
 <!-- CC_GA4_CONSENT_BEGIN -->
 <div id="cc-consent-banner" class="cc-consent" role="dialog" aria-labelledby="cc-consent-title" aria-describedby="cc-consent-copy" hidden>
   <h2 id="cc-consent-title"></h2>
@@ -1248,16 +1249,28 @@ calc();
     var lang = (document.documentElement.lang || 'de').slice(0, 2).toLowerCase();
     return translations[lang] ? lang : 'de';
   }
+  var deniedConsent = {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  };
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', Object.assign({}, deniedConsent, {wait_for_update: 500}));
+  function updateConsent(analytics) {
+    window.gtag('consent', 'update', Object.assign({}, deniedConsent, {
+      analytics_storage: analytics
+    }));
+  }
   function loadAnalytics() {
     if (localStorage.getItem(STORAGE_KEY) !== 'accepted') return;
     if (window.__ccGa4Loaded) {
-      window.gtag('consent', 'update', {analytics_storage: 'granted'});
+      updateConsent('granted');
       return;
     }
     window.__ccGa4Loaded = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('consent', 'default', {analytics_storage: 'granted'});
+    updateConsent('granted');
     window.gtag('js', new Date());
     window.gtag('config', MEASUREMENT_ID, {send_page_view: true});
     var script = document.createElement('script');
@@ -1290,13 +1303,13 @@ calc();
     });
     document.getElementById('cc-consent-reject').addEventListener('click', function () {
       localStorage.setItem(STORAGE_KEY, 'rejected');
-      if (window.gtag) window.gtag('consent', 'update', {analytics_storage: 'denied'});
+      updateConsent('denied');
       banner.hidden = true;
       settings.hidden = false;
     });
     document.getElementById('cc-consent-revoke').addEventListener('click', function () {
       localStorage.removeItem(STORAGE_KEY);
-      if (window.gtag) window.gtag('consent', 'update', {analytics_storage: 'denied'});
+      updateConsent('denied');
       banner.hidden = false;
       settings.hidden = true;
     });

@@ -49,7 +49,7 @@ The comment function on the blog pages uses **Giscus**, a service of GitHub, Inc
 
 ### Web Analytics (Google Analytics)
 
-Google Analytics loads only if you select “Accept analytics” in the consent dialog. Without a choice or if you reject, the website does not load the Google Analytics script or send analytics requests to Google. Your choice is saved in this browser. You can later change or withdraw it using “Privacy settings”; after withdrawal, this website will not start further analytics requests. When loaded after consent, Google receives technical browser and usage data. More information: [Google's Privacy Policy](https://policies.google.com/privacy?hl=en).
+Google Analytics uses **basic Consent Mode** and loads only after you select “Accept analytics” in the consent dialog. Before that, the Google tag is not loaded and no analytics requests are sent. After acceptance, `analytics_storage` is set to `granted`. Without a choice, after rejection, or after withdrawal, analytics remains disabled; `ad_storage`, `ad_user_data`, and `ad_personalization` are denied by default. This is not Advanced Consent Mode: no cookieless signals are sent before consent. More information: [Google's Privacy Policy](https://policies.google.com/privacy?hl=en).
 
 ---
 
