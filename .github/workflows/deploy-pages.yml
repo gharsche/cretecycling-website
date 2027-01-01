@@ -2,8 +2,6 @@ name: Deploy website
 on:
   push:
     branches: [main]
-    paths:
-      - "website/**"
 permissions:
   pages: write
   id-token: write
@@ -14,6 +12,14 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build localized homepage routes
+        run: python scripts/build_localized_home.py
+      - name: Build legal pages
+        run: python scripts/build_legal.py
+      - name: Inject consent controls into public pages
+        run: python scripts/inject_consent_banner.py
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:

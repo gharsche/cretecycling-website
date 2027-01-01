@@ -35,7 +35,7 @@ Die Daten werden ausschließlich zur Bearbeitung deiner Buchungsanfrage verwende
 
 ### Hosting (Cloudflare Pages)
 
-Diese Website wird als statische Seiten über die Plattform Cloudflare Pages gehostet (Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA). Beim Aufruf einer Seite verarbeitet Cloudflare – auch über sein CDN – deine IP-Adresse und weitere technische Daten, um die Auslieferung und die Sicherheit der Website zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Die Übertragung von Daten in die USA beruht auf dem Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO); Cloudflare, Inc. ist nach diesem Rahmenwerk zertifiziert (Status: aktiv, Nachweis: dataprivacyframework.gov). Die Website setzt ohne dein Handeln keine Cookies und bindet keine Analyse-, Werbe- oder Social-Plugins ein. Einzelheiten siehe [Cloudflare Privacy Policy](https://www.cloudflare.com/privacy/).
+Diese Website wird als statische Seiten über die Plattform Cloudflare Pages gehostet (Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA). Beim Aufruf einer Seite verarbeitet Cloudflare – auch über sein CDN – deine IP-Adresse und weitere technische Daten, um die Auslieferung und die Sicherheit der Website zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Die Übertragung von Daten in die USA beruht auf dem Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO); Cloudflare, Inc. ist nach diesem Rahmenwerk zertifiziert (Status: aktiv, Nachweis: dataprivacyframework.gov). Ohne deine ausdrückliche Zustimmung wird Google Analytics nicht geladen und es werden keine Analysedaten an Google übermittelt. Die Kommentarfunktion wird nur nach deinem Klick auf „Kommentare laden“ geladen. Einzelheiten siehe [Cloudflare Privacy Policy](https://www.cloudflare.com/privacy/).
 
 ### Kommentare im Blog (Giscus)
 
@@ -46,6 +46,10 @@ Für die Kommentarfunktion auf den Blog-Seiten nutzen wir **Giscus**, einen Dien
 - Wenn du selbst kommentierst, erscheinen dein GitHub-Anzeigename und dein Kommentar öffentlich und weltweit sichtbar. Verantwortlich für Inhalt und Speicherung der Diskussion ist GitHub.
 - **Löschen:** Du kannst deinen Kommentar direkt bei GitHub löschen oder uns unter info@cretecycling.eu bitten, ihn aus der Diskussion entfernen zu lassen.
 - Einzelheiten entnimmst du der GitHub-Datenschutzerklärung: <https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement>.
+
+### Webanalyse (Google Analytics)
+
+Google Analytics wird nur geladen, wenn du im Einwilligungsdialog „Analytics akzeptieren“ auswählst. Ohne Auswahl oder bei Ablehnung lädt die Website kein Google-Analytics-Skript und sendet keine Analyseanfragen an Google. Die Auswahl wird in diesem Browser gespeichert. Über „Datenschutz-Einstellungen“ kannst du sie später ändern oder widerrufen; nach dem Widerruf werden keine weiteren Analyseanfragen durch diese Website gestartet. Beim Laden nach einer Zustimmung erhält Google technische Browser- und Nutzungsdaten. Weitere Informationen: [Datenschutzerklärung von Google](https://policies.google.com/privacy?hl=de).
 
 ---
 

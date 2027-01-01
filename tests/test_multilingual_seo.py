@@ -66,6 +66,12 @@ class MultilingualSeoTest(unittest.TestCase):
                 self.assertIn('type="date"', main)
                 self.assertIn('name="from"', main)
                 self.assertIn('name="to"', main)
+                scripts = re.findall(r'<script>(.*?)</script>', content, re.S)
+                self.assertTrue(scripts)
+                self.assertTrue(any(
+                    'div[data-for="rental"] > .f2:nth-of-type(2) label' in script
+                    for script in scripts
+                ))
                 if lang == "en":
                     self.assertIn("Your bike for the day", main)
                     self.assertIn("Bike rental, guided tours and workshops", main)

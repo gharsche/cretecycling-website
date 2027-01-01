@@ -9,5 +9,9 @@ jobs:
         with: { python-version: "3.12" }
       - name: Build localized homepage routes
         run: python scripts/build_localized_home.py
+      - name: Build legal pages
+        run: python scripts/build_legal.py
+      - name: Inject consent controls into public pages
+        run: python scripts/inject_consent_banner.py
       - name: Run tests
         run: python -m unittest discover -s tests -v

@@ -35,7 +35,7 @@ The data is used exclusively to process your booking enquiry and is not passed o
 
 ### Hosting (Cloudflare Pages)
 
-This website is hosted as static pages via the Cloudflare Pages platform (Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA). When a page is accessed, Cloudflare processes your IP address and other technical data – including via its CDN – to ensure the delivery and security of the website (Art. 6(1)(f) GDPR). Transfers of data to the United States rely on the European Commission's adequacy decision for the EU-US Data Privacy Framework (Art. 45 GDPR); Cloudflare, Inc. is certified under that framework (status: active, proof: dataprivacyframework.gov). Without your action, the website itself sets no cookies and embeds no analytics, advertising or social plugins. For details see the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacy/).
+This website is hosted as static pages via the Cloudflare Pages platform (Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA). When a page is accessed, Cloudflare processes your IP address and other technical data – including via its CDN – to ensure the delivery and security of the website (Art. 6(1)(f) GDPR). Transfers of data to the United States rely on the European Commission's adequacy decision for the EU-US Data Privacy Framework (Art. 45 GDPR); Cloudflare, Inc. is certified under that framework (status: active, proof: dataprivacyframework.gov). Google Analytics is not loaded and no analytics data is sent to Google unless you explicitly accept. The comment function is loaded only after you click “Load comments”. For details see the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacy/).
 
 ### Comments on the Blog (Giscus)
 
@@ -46,6 +46,10 @@ The comment function on the blog pages uses **Giscus**, a service of GitHub, Inc
 - If you post a comment yourself, your GitHub display name and comment become publicly visible worldwide. GitHub is responsible for the content and storage of the discussion.
 - **Deletion:** You can delete your comment directly on GitHub or ask us at info@cretecycling.eu to remove it from the discussion.
 - Details are in the GitHub Privacy Statement: <https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement>.
+
+### Web Analytics (Google Analytics)
+
+Google Analytics loads only if you select “Accept analytics” in the consent dialog. Without a choice or if you reject, the website does not load the Google Analytics script or send analytics requests to Google. Your choice is saved in this browser. You can later change or withdraw it using “Privacy settings”; after withdrawal, this website will not start further analytics requests. When loaded after consent, Google receives technical browser and usage data. More information: [Google's Privacy Policy](https://policies.google.com/privacy?hl=en).
 
 ---
 

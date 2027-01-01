@@ -769,8 +769,8 @@ function applyLanguage(lang) {
     if (rentalLabel && rentalLabel.childNodes[0]) rentalLabel.childNodes[0].nodeValue = t.booking.model;
     const qtyLabel = form.querySelector('div[data-for="rental"] label:nth-of-type(2)');
     if (qtyLabel && qtyLabel.childNodes[0]) qtyLabel.childNodes[0].nodeValue = t.booking.qty;
-    const fromLabel = form.querySelector('div[data-for="rental"] .f2 label:nth-of-type(1)');
-    const toLabel = form.querySelector('div[data-for="rental"] .f2 label:nth-of-type(2)');
+    const fromLabel = form.querySelector('div[data-for="rental"] > .f2:nth-of-type(2) label:nth-of-type(1)');
+    const toLabel = form.querySelector('div[data-for="rental"] > .f2:nth-of-type(2) label:nth-of-type(2)');
     if (fromLabel && fromLabel.childNodes[0]) fromLabel.childNodes[0].nodeValue = t.booking.from;
     if (toLabel && toLabel.childNodes[0]) toLabel.childNodes[0].nodeValue = t.booking.to;
     setText('#kontakt .addons legend', t.booking.extras);
