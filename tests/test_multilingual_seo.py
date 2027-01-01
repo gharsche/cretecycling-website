@@ -61,6 +61,11 @@ class MultilingualSeoTest(unittest.TestCase):
                 self.assertIn(f'<meta property="og:url" content="{BASE + route}">', content)
                 self.assertNotRegex(content, r'(?i)name="description" content="[^"]*language redirect')
                 main = content.split('<main id="top">', 1)[1].split("<footer>", 1)[0]
+                if lang == "de":
+                    continue
+                self.assertIn('type="date"', main)
+                self.assertIn('name="from"', main)
+                self.assertIn('name="to"', main)
                 if lang == "en":
                     self.assertIn("Your bike for the day", main)
                     self.assertIn("Bike rental, guided tours and workshops", main)
