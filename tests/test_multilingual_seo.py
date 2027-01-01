@@ -60,6 +60,14 @@ class MultilingualSeoTest(unittest.TestCase):
                 self.assertEqual(content.count('rel="canonical"'), 1)
                 self.assertIn(f'<meta property="og:url" content="{BASE + route}">', content)
                 self.assertNotRegex(content, r'(?i)name="description" content="[^"]*language redirect')
+                description = re.search(r'<meta name="description" content="([^"]*)">', content)
+                self.assertIsNotNone(description)
+                expected_request_text = {"de": "Buchungsanfrage", "en": "booking request", "el": "αίτημα κράτησης"}[lang]
+                self.assertIn(expected_request_text.casefold(), description.group(1).casefold())
+                self.assertNotIn("instant booking", description.group(1).casefold())
+                self.assertNotIn("sofortbuchung", description.group(1).casefold())
+                self.assertNotIn("book online today", description.group(1).casefold())
+                self.assertIn("€25" if lang == "en" else "25 €", description.group(1))
                 main = content.split('<main id="top">', 1)[1].split("<footer>", 1)[0]
                 if lang == "de":
                     continue
@@ -73,13 +81,14 @@ class MultilingualSeoTest(unittest.TestCase):
                     for script in scripts
                 ))
                 if lang == "en":
-                    self.assertIn("Your bike for the day", main)
-                    self.assertIn("Looking for bike hire", main)
+                    self.assertIn("Mountain bike", main)
+                    self.assertIn("non-binding booking request", main)
+                    self.assertNotIn("Instant booking", main)
                     self.assertNotIn("Rad fahren, wo Kreta", main)
                     self.assertNotIn("Fahrradverleih", main)
                 elif lang == "el":
-                    self.assertIn("Ενοικίαση ποδηλάτου στην Κρήτη", main)
-                    self.assertIn("ποδήλατο", main.casefold())
+                    self.assertIn("E-bike 35 €", main)
+                    self.assertIn("25 € την ημέρα", main)
                     self.assertNotIn("Rad fahren, wo Kreta", main)
                     self.assertNotIn("Fahrradverleih", main)
 
