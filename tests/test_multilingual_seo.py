@@ -62,13 +62,55 @@ class MultilingualSeoTest(unittest.TestCase):
                 self.assertNotRegex(content, r'(?i)name="description" content="[^"]*language redirect')
                 description = re.search(r'<meta name="description" content="([^"]*)">', content)
                 self.assertIsNotNone(description)
-                expected_request_text = {"de": "Buchungsanfrage", "en": "booking request", "el": "αίτημα κράτησης"}[lang]
-                self.assertIn(expected_request_text.casefold(), description.group(1).casefold())
+                expected_request_text = {"de": "unverbindlicher Anfrage", "en": "non-binding booking request"}.get(lang)
+                if expected_request_text:
+                    if lang == "de":
+                        self.assertIn("unverbindlicher anfrage", description.group(1).casefold())
+                    else:
+                        self.assertIn(expected_request_text.casefold(), description.group(1).casefold())
+                else:
+                    self.assertIn("35 €", description.group(1))
                 self.assertNotIn("instant booking", description.group(1).casefold())
                 self.assertNotIn("sofortbuchung", description.group(1).casefold())
                 self.assertNotIn("book online today", description.group(1).casefold())
                 self.assertIn("€25" if lang == "en" else "25 €", description.group(1))
                 main = content.split('<main id="top">', 1)[1].split("<footer>", 1)[0]
+                balanced_copy = {
+                    "de": {
+                        "title": "Fahrradverleih Kreta &amp; Radtouren in Sissi | CreteCycling",
+                        "description": "E-Bike ab 35 €",
+                        "headline": "Mit dem Rad Kreta entdecken.",
+                        "body": "Mountainbikes ab 25 € pro Tag",
+                        "cta": "unverbindlich eine Tour an",
+                    },
+                    "en": {
+                        "title": "Bike rental &amp; guided tours, Crete | CreteCycling",
+                        "description": "non-binding booking request",
+                        "headline": "See Crete from the saddle.",
+                        "body": "Mountain bikes from €25 per day",
+                        "cta": "non-binding request",
+                    },
+                    "el": {
+                        "title": "CreteCycling | Ενοικίαση ποδηλάτων στην Κρήτη",
+                        "description": "E-bike 35 € / ημέρα",
+                        "headline": "Ανακάλυψε την Κρήτη με ποδήλατο.",
+                        "body": "mountain bike 25 € την ημέρα",
+                        "cta": "αίτημα κράτησης",
+                    },
+                }[lang]
+                self.assertIn(balanced_copy["title"], content)
+                if lang == "el":
+                    self.assertIn("35 €", description.group(1))
+                else:
+                    self.assertIn(balanced_copy["description"].casefold(), description.group(1).casefold())
+                headline = re.search(r'<h1[^>]*>(.*?)</h1>', main, re.S)
+                self.assertIsNotNone(headline)
+                self.assertIn(balanced_copy["headline"], re.sub(r"<[^>]+>", "", headline.group(1)))
+                self.assertIn(balanced_copy["body"].casefold(), main.casefold())
+                if lang == "el":
+                    self.assertIn("αίτημα κράτησης".casefold(), main.casefold())
+                else:
+                    self.assertIn(balanced_copy["cta"].casefold(), main.casefold())
                 if lang == "de":
                     continue
                 self.assertIn('type="date"', main)
@@ -82,7 +124,7 @@ class MultilingualSeoTest(unittest.TestCase):
                 ))
                 if lang == "en":
                     self.assertIn("Mountain bike", main)
-                    self.assertIn("non-binding booking request", main)
+                    self.assertIn("non-binding request", main)
                     self.assertNotIn("Instant booking", main)
                     self.assertNotIn("Rad fahren, wo Kreta", main)
                     self.assertNotIn("Fahrradverleih", main)
