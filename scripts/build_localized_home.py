@@ -20,7 +20,7 @@ ALTERNATES = (
 LOCALIZED = {
     "en": {
         "route": "/en/",
-        "title": "Bike rental & guided tours, Crete | CreteCycling",
+        "title": "Bike rental in Crete and guided tours | CreteCycling",
         "description": "Bike rental and guided tours in Crete, based in Sissi. E-bikes €35, gravel €30 and mountain bikes €25 per day. Multi-day discounts and a non-binding booking request.",
         "og_title": "Bike rental &amp; guided tours, Crete | CreteCycling",
         "og_description": "Bike rental and guided tours, based in Sissi, Crete. E-bikes €35, gravel €30 and mountain bikes €25 per day. Multi-day discounts and a non-binding booking request.",
