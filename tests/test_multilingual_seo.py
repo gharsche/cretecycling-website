@@ -84,7 +84,7 @@ class MultilingualSeoTest(unittest.TestCase):
                         "cta": "unverbindlich eine Tour an",
                     },
                     "en": {
-                        "title": "Bike rental &amp; guided tours, Crete | CreteCycling",
+                        "title": "Bike rental in Crete &amp; guided tours | CreteCycling",
                         "description": "non-binding booking request",
                         "headline": "See Crete from the saddle.",
                         "body": "Mountain bikes from €25 per day",
